@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia de loja de eletrônicos · Bantec</title>
+<meta name="description" content="Prévia interativa de loja online de eletrônicos feita pela Bantec. Produtos de exemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;700&display=swap">
+<style>
+/* VOICE loja de varejo confiável, rápida de ler no celular
+   IDEA vitrine de loja de eletrônicos de bairro que virou e-commerce: balcão, ofertas, selo de garantia
+   PICTURE grade de produtos desenhados (SVG) com preço Pix em destaque + banner de oferta
+   COLOUR fundo branco ou grafite, cor da marca configurável (--b), verde Pix como acento fixo
+   TYPE Inter Tight 800 para títulos e preços + Inter
+   LAYOUT cabeçalho com busca, faixa de benefícios, banner, categorias, grade; celular em 2 colunas */
+:root{--b:#1463ff;--bg:#fff;--s:#f3f5f8;--ink:#10141c;--mute:#5b6473;--line:#e2e6ec;--pix:#00a37a;--card:#fff;color-scheme:light}
+body.escuro{--bg:#0f1218;--s:#171b23;--ink:#f2f4f7;--mute:#a3acba;--line:#2a303b;--card:#151922;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.w{max-width:1200px;margin:0 auto;padding:0 max(16px,3vw)}
+.demo{background:#10141c;color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+.demo a{color:#9fd0ff}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--b);color:#fff;display:grid;place-items:center;flex:none;font-size:20px}
+.search{flex:1;display:flex;border:2px solid var(--line);border-radius:10px;background:var(--s)}
+.search input{flex:1;border:0;background:transparent;padding:10px 12px;font-size:16px;outline:0}
+.search:focus-within{border-color:var(--b)}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--b);color:#fff;font-weight:700}
+.cartbtn b{background:#fff;color:var(--b);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:10px;font-size:14px;color:var(--mute)}
+.perks div{display:flex;gap:8px;align-items:center}
+.perks svg{flex:none;color:var(--b)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px;background:var(--b);color:#fff;border-radius:16px;padding:clamp(20px,4vw,44px);margin-top:12px;overflow:hidden;position:relative}
+.hero h1{font:800 clamp(30px,4.6vw,50px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0 0 18px;font-size:17px;opacity:.92}
+.hero .art{height:240px}
+.hero .art svg{width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;font-weight:700;background:var(--b);color:#fff}
+.btn.w2{background:#fff;color:var(--b)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.pix{background:var(--pix)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.cats button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font:800 26px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.p{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.p:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgb(0 0 0/.08)}
+.p .img{aspect-ratio:4/3;background:var(--s);border-radius:10px;display:grid;place-items:center;position:relative}
+.p .img svg{width:70%;height:80%}
+.off{position:absolute;top:8px;left:8px;background:#e6123d;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.p h3{font-size:15px;font-weight:500;margin:10px 0 6px;line-height:1.3;min-height:2.6em}
+.old{color:var(--mute);text-decoration:line-through;font-size:13px}
+.price{font:800 22px/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.pixl{color:var(--pix);font-size:13px;font-weight:700}
+.inst{color:var(--mute);font-size:13px}
+.p .btn{margin-top:10px;min-height:40px}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.trust div{background:var(--s);border-radius:14px;padding:18px}
+.trust strong{display:block;font-size:17px;margin-bottom:4px}
+.trust p{margin:0;color:var(--mute);font-size:15px}
+.adm{margin-top:34px;background:var(--s);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center}
+.adm p{color:var(--mute);margin:0 0 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.pbar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center;font-weight:700}
+.pbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.kpi div{background:var(--card);padding:12px}
+.kpi b{display:block;font:800 20px/1.2 "Inter Tight",sans-serif;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 12px;border-top:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tagst{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--pix) 15%,transparent);color:var(--pix);white-space:nowrap}
+.tagst.w{background:color-mix(in srgb,var(--b) 15%,transparent);color:var(--b)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:24px 0 90px;color:var(--mute);font-size:14px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+footer strong{color:var(--ink);display:block;margin-bottom:4px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.25)}
+.shade{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:40;display:none}
+.shade.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:22px}
+.x{width:44px;height:44px;border:0;background:var(--s);border-radius:10px;font-size:20px}
+.db{flex:1;overflow:auto;padding:16px}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .img{background:var(--s);border-radius:8px;height:56px;display:grid;place-items:center}
+.ci .img svg{width:70%;height:70%}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.df{padding:16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.tot{display:flex;justify-content:space-between;white-space:nowrap}
+.modal{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:16px;display:none}
+.modal.on{display:block}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px}
+.mg .img{background:var(--s);border-radius:12px;display:grid;place-items:center;aspect-ratio:1}
+.mg .img svg{width:70%;height:70%}
+.mg h3{font:800 24px/1.15 "Inter Tight",sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.specs{margin:12px 0;padding:0;list-style:none;font-size:14px}
+.specs li{padding:6px 0;border-bottom:1px solid var(--line)}
+.cep{display:flex;gap:8px;margin-top:12px}
+.cep input{flex:1;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--s);font-size:16px}
+.fr{font-size:14px;margin-top:8px}
+.fr div{display:flex;justify-content:space-between;padding:4px 0;gap:8px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#10141c;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;font-size:15px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.cfg{position:fixed;left:16px;bottom:16px;z-index:35;width:min(320px,calc(100% - 96px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgb(0 0 0/.2);font-size:14px;display:none}
+.cfg.on{display:block}
+.cfg label{display:block;margin:8px 0 4px;color:var(--mute)}
+.cfg input,.cfg select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--s);font-size:16px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+@media(max-width:860px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.adm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{flex-wrap:wrap}.search{order:3;flex-basis:100%}.logo{flex:1}.cartbtn span{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .art{height:110px;order:-1}.hero{padding:18px;gap:10px}.hero p{font-size:15px;margin-bottom:12px}.perks{display:flex;overflow-x:auto;gap:18px;font-size:13px;padding-block:8px;scrollbar-width:none}.perks div{flex:none}.demo{font-size:12px;padding:4px 12px}.hd{padding-block:8px;gap:8px}.mark{width:32px;height:32px;font-size:17px}.logo{font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p{padding:8px}.price{font-size:19px}.trust,.fg{grid-template-columns:minmax(0,1fr)}.mg{grid-template-columns:minmax(0,1fr)}.mg .img{aspect-ratio:16/10}.kpi b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.p,.drawer,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Prévia criada pela Bantec · produtos e preços de exemplo · <a href="https://hesblan.github.io/">hesblan.github.io</a></div>
+<header>
+  <div class="w hd">
+    <div class="logo"><span class="mark" id="mark">V</span><span id="nome">Volt Eletrônicos</span></div>
+    <label class="search"><input id="q" type="search" placeholder="Buscar celular, fone, notebook…" aria-label="Buscar produtos"></label>
+    <button class="cartbtn" id="openCart" type="button" aria-label="Abrir carrinho"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.8L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Carrinho</span><b id="count">0</b></button>
+  </div>
+  <div class="w perks" id="perks"></div>
+</header>
+
+<main class="w">
+  <section class="hero">
+    <div>
+      <h1 id="heroT">Ofertas da semana em celulares e fones</h1>
+      <p>Pague no Pix com 5% de desconto ou em até 10x sem juros no cartão.</p>
+      <button class="btn w2" type="button" id="heroBtn">Ver ofertas</button>
+    </div>
+    <div class="art" id="heroArt"></div>
+  </section>
+
+  <nav class="cats" id="cats" aria-label="Categorias"></nav>
+  <h2 id="gt">Mais vendidos</h2>
+  <div class="grid" id="grid"></div>
+
+  <section class="trust" id="trust">
+    <div><strong>Troca em 7 dias</strong><p>Direito de arrependimento em toda compra online, como manda o Código de Defesa do Consumidor.</p></div>
+    <div><strong>Garantia em todos os produtos</strong><p>Garantia legal de 90 dias mais a garantia do fabricante, informada em cada produto.</p></div>
+    <div><strong>Compra segura</strong><p>Pagamento por Pix ou cartão processado pelo Mercado Pago, com site protegido por HTTPS.</p></div>
+  </section>
+
+  <section class="adm" id="adm">
+    <div>
+      <h2 style="margin-top:0">Você administra tudo pelo celular</h2>
+      <p>Cadastra produto, muda preço, vê pedidos e estoque sem depender de ninguém. Cada venda avisa no seu WhatsApp.</p>
+      <p style="font-size:13px">Painel ilustrativo, números de exemplo.</p>
+    </div>
+    <div class="panel" aria-label="Exemplo do painel do lojista">
+      <div class="pbar"><i></i><i></i><i></i>&nbsp;Painel do lojista</div>
+      <div class="kpi"><div><b>R$ 4.870</b><span>Vendas hoje</span></div><div><b>12</b><span>Pedidos</span></div><div><b>3</b><span>Estoque baixo</span></div></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Pedido</th><th>Pagamento</th><th class="n">Valor</th></tr></thead><tbody id="orders"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w fg">
+    <div><strong id="fnome">Volt Eletrônicos</strong>CNPJ e endereço da sua empresa aparecem aqui.</div>
+    <div><strong>Atendimento</strong>WhatsApp, e-mail e horário de atendimento.<br>Política de privacidade · Trocas e devoluções</div>
+    <div><strong>Pagamento</strong>Pix · Cartão em até 10x · Boleto<br>Site feito pela Bantec</div>
+  </div>
+</footer>
+
+<button class="wa" id="wa" type="button" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.6-.8-1-1.9-1-2.8s.5-1.6.9-2c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1Z"/></svg></button>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dh"><h2>Seu carrinho</h2><button class="x" id="closeCart" type="button" aria-label="Fechar">×</button></div>
+  <div class="db" id="items"></div>
+  <div class="df" id="sum"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Produto"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="cfg" id="cfg" aria-label="Personalizar prévia">
+  <strong>Personalizar prévia</strong>
+  <label for="cNome">Nome da loja</label><input id="cNome" maxlength="40">
+  <label>Cor da marca</label><div class="sw" id="sw"></div>
+  <label for="cEst">Estilo</label><select id="cEst"><option value="claro">Claro</option><option value="escuro">Escuro</option></select>
+  <button class="btn" type="button" id="cCopy" style="width:100%;margin-top:12px">Copiar link para o cliente</button>
+</div>
+
+<script>
+{
+const CORES={azul:"#1463ff",verde:"#0a8f5a",laranja:"#e8590c",vermelho:"#d6182f",roxo:"#6d28d9",grafite:"#2b3340"};
+const ic={
+ cel:c=>`<rect x="30" y="8" width="40" height="84" rx="8" fill="#1c2230"/><rect x="34" y="16" width="32" height="64" rx="3" fill="${c}"/><circle cx="50" cy="86" r="2.5" fill="#5b6473"/><path d="M34 16h32L34 60z" fill="#fff" opacity=".18"/>`,
+ note:c=>`<rect x="14" y="18" width="72" height="48" rx="5" fill="#1c2230"/><rect x="19" y="23" width="62" height="38" rx="2" fill="${c}"/><path d="M6 70h88l-6 10H12z" fill="#8a94a6"/><path d="M19 23h62L19 50z" fill="#fff" opacity=".18"/>`,
+ fone:c=>`<path d="M22 60V48a28 28 0 0 1 56 0v12" fill="none" stroke="#1c2230" stroke-width="7"/><rect x="14" y="54" width="18" height="30" rx="7" fill="${c}"/><rect x="68" y="54" width="18" height="30" rx="7" fill="${c}"/>`,
+ som:c=>`<rect x="26" y="12" width="48" height="78" rx="12" fill="#1c2230"/><circle cx="50" cy="62" r="17" fill="${c}"/><circle cx="50" cy="62" r="7" fill="#1c2230"/><circle cx="50" cy="30" r="8" fill="${c}"/>`,
+ game:c=>`<path d="M20 40h60a14 14 0 0 1 13 18l-5 16a9 9 0 0 1-15 3l-7-8H34l-7 8a9 9 0 0 1-15-3L7 58a14 14 0 0 1 13-18z" fill="#1c2230"/><path d="M26 50v12M20 56h12" stroke="${c}" stroke-width="4"/><circle cx="68" cy="52" r="4" fill="${c}"/><circle cx="76" cy="60" r="4" fill="${c}"/>`,
+ relogio:c=>`<rect x="38" y="6" width="24" height="88" rx="6" fill="#8a94a6"/><rect x="28" y="28" width="44" height="46" rx="12" fill="#1c2230"/><rect x="33" y="33" width="34" height="36" rx="8" fill="${c}"/><path d="M50 42v10l6 4" stroke="#fff" stroke-width="3" fill="none"/>`,
+ carreg:c=>`<rect x="30" y="20" width="40" height="44" rx="8" fill="#eef1f5" stroke="#1c2230" stroke-width="3"/><path d="M42 20V8M58 20V8" stroke="#1c2230" stroke-width="5"/><path d="M52 30l-8 14h8l-4 12 10-16h-8z" fill="${c}"/><path d="M50 64c0 18 20 14 20 28" fill="none" stroke="#1c2230" stroke-width="4"/>`,
+ mouse:c=>`<rect x="30" y="16" width="40" height="70" rx="20" fill="#1c2230"/><path d="M50 16v26" stroke="${c}" stroke-width="3"/><rect x="47" y="24" width="6" height="10" rx="3" fill="${c}"/>`,
+ teclado:c=>`<rect x="6" y="30" width="88" height="40" rx="6" fill="#1c2230"/><g fill="${c}">${Array.from({length:18},(_,i)=>`<rect x="${12+(i%9)*9}" y="${36+Math.floor(i/9)*10}" width="7" height="7" rx="1.5"/>`).join("")}</g><rect x="26" y="57" width="48" height="7" rx="1.5" fill="#8a94a6"/>`,
+ tv:c=>`<rect x="6" y="14" width="88" height="56" rx="4" fill="#1c2230"/><rect x="10" y="18" width="80" height="48" fill="${c}"/><path d="M10 18h80L10 52z" fill="#fff" opacity=".15"/><path d="M40 70l-6 14h32l-6-14" fill="#8a94a6"/>`
+};
+const svg=(k,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ic[k](c)}</svg>`;
+const P=[
+ {id:1,n:"Smartphone 128 GB, tela 6,6\", câmera 50 MP",cat:"Celulares",ic:"cel",c:"#3b82f6",p:1299,o:1599,sp:["128 GB de armazenamento, 6 GB de RAM","Tela 6,6\" 90 Hz","Bateria 5000 mAh com carregador","Código Anatel exibido aqui na loja real"]},
+ {id:2,n:"Smartphone 256 GB, 5G, tela AMOLED",cat:"Celulares",ic:"cel",c:"#8b5cf6",p:2199,o:2499,sp:["256 GB, 8 GB de RAM, 5G","Tela AMOLED 6,7\" 120 Hz","Câmera tripla 108 MP","Código Anatel exibido aqui na loja real"]},
+ {id:3,n:"Notebook 15,6\" Core i5, 8 GB, SSD 512 GB",cat:"Informática",ic:"note",c:"#0ea5e9",p:3299,o:3799,sp:["Processador Core i5 12ª geração","8 GB de RAM, SSD 512 GB","Tela Full HD 15,6\"","Windows 11"]},
+ {id:4,n:"Fone sem fio com cancelamento de ruído",cat:"Áudio",ic:"fone",c:"#f43f5e",p:349,o:449,sp:["Bluetooth 5.3","Cancelamento ativo de ruído","Até 40 h de bateria","Microfone para chamadas"]},
+ {id:5,n:"Caixa de som Bluetooth à prova d'água",cat:"Áudio",ic:"som",c:"#10b981",p:279,o:0,sp:["20 W RMS","Resistente à água IPX7","12 h de bateria","Pareamento com 2 caixas"]},
+ {id:6,n:"Controle sem fio para PC e console",cat:"Games",ic:"game",c:"#f59e0b",p:229,o:279,sp:["Conexão Bluetooth e cabo USB-C","Vibração dupla","Bateria recarregável","Compatível com PC e Android"]},
+ {id:7,n:"Smartwatch com GPS e monitor cardíaco",cat:"Acessórios",ic:"relogio",c:"#14b8a6",p:499,o:599,sp:["GPS integrado","Monitor cardíaco e de sono","Resistente à água 5 ATM","Até 10 dias de bateria"]},
+ {id:8,n:"Carregador turbo USB-C 33 W",cat:"Acessórios",ic:"carreg",c:"#eab308",p:89,o:119,sp:["33 W com carga rápida","Entrada USB-C","Cabo de 1 m incluso","Proteção contra sobrecarga"]},
+ {id:9,n:"Mouse sem fio silencioso",cat:"Informática",ic:"mouse",c:"#6366f1",p:69,o:0,sp:["2,4 GHz com receptor USB","Clique silencioso","DPI ajustável até 1600","Pilha AA inclusa"]},
+ {id:10,n:"Teclado mecânico RGB ABNT2",cat:"Games",ic:"teclado",c:"#22d3ee",p:259,o:319,sp:["Switches mecânicos","Iluminação RGB","Layout ABNT2 com Ç","Cabo USB destacável"]},
+ {id:11,n:"Smart TV 43\" 4K com Wi-Fi",cat:"TV e vídeo",ic:"tv",c:"#2563eb",p:1899,o:2199,sp:["Resolução 4K UHD","Wi-Fi e Bluetooth","3 entradas HDMI","Apps de streaming"]},
+ {id:12,n:"Fone de ouvido com fio e microfone",cat:"Áudio",ic:"fone",c:"#64748b",p:49,o:0,sp:["Conector P2 3,5 mm","Microfone com botão","Cabo de 1,2 m","Almofadas macias"]}
+];
+const CATS=["Todos",...new Set(P.map(p=>p.cat))];
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const qs=new URLSearchParams(location.search);
+let cfg={nome:(qs.get("nome")||"Volt Eletrônicos").slice(0,40),cor:qs.get("cor")||"azul",estilo:qs.get("estilo")==="escuro"?"escuro":"claro"};
+let cat="Todos",q="",cart={};
+try{cart=JSON.parse(sessionStorage.getItem("bantec-cart")||"{}")}catch(_){cart={}}
+const hex=c=>CORES[c]||(/^[0-9a-f]{6}$/i.test(c)?"#"+c:CORES.azul);
+function applyCfg(){
+ document.documentElement.style.setProperty("--b",hex(cfg.cor));
+ document.body.classList.toggle("escuro",cfg.estilo==="escuro");
+ $("nome").textContent=cfg.nome;$("fnome").textContent=cfg.nome;
+ $("mark").textContent=(cfg.nome.trim()[0]||"L").toUpperCase();
+ document.title=cfg.nome+" · prévia Bantec";
+ $("heroArt").innerHTML=`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="150" cy="186" rx="130" ry="10" fill="#000" opacity=".18"/><g transform="translate(20,40) scale(1.5)">${ic.note("#ffffff")}</g><g transform="translate(150,30) scale(1.55)">${ic.cel("#ffffffcc")}</g><g transform="translate(196,96) scale(.9)">${ic.fone("#ffffff")}</g></svg>`;
+}
+const perks=[["M3 12h18M12 3v18","5% off no Pix"],["M3 7h18v10H3zM3 11h18","10x sem juros"],["M4 12a8 8 0 1 0 3-6.2M4 4v4h4","Troca em 7 dias"],["M3 7h11v9H3zM14 10h4l3 3v3h-7","Entrega para todo o Brasil"]];
+$("perks").innerHTML=perks.map(p=>`<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${p[0]}"/></svg>${p[1]}</div>`).join("");
+function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")}
+const pix=v=>Math.round(v*.95*100)/100;
+function card(p){return `<article class="p" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}">
+ <div class="img">${p.o?`<span class="off">-${Math.round((1-p.p/p.o)*100)}%</span>`:""}${svg(p.ic,p.c)}</div>
+ <h3>${esc(p.n)}</h3>${p.o?`<span class="old">${brl(p.o)}</span>`:"<span class='old' style='visibility:hidden'>R$ 0</span>"}
+ <span class="price">${brl(p.p)}</span><span class="pixl">${brl(pix(p.p))} no Pix</span><span class="inst">ou 10x de ${brl(p.p/10)}</span>
+ <button class="btn add" type="button" data-add="${p.id}">Adicionar</button></article>`}
+function renderGrid(){
+ const t=q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ const L=P.filter(p=>(cat==="Todos"||p.cat===cat)&&(!t||(p.n+" "+p.cat).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(t)));
+ $("gt").textContent=q?`Resultados para "${q}"`:cat==="Todos"?"Mais vendidos":cat;
+ $("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty" style="grid-column:1/-1">Nenhum produto encontrado. Tente "fone" ou "notebook".</div>`;
+}
+function save(){try{sessionStorage.setItem("bantec-cart",JSON.stringify(cart))}catch(_){}}
+function renderCart(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ $("count").textContent=ids.reduce((t,k)=>t+cart[k],0);
+ const sub=ids.reduce((t,k)=>t+P.find(p=>p.id==k).p*cart[k],0);
+ $("items").innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k);return `<div class="ci"><div class="img">${svg(p.ic,p.c)}</div><div><div style="font-size:14px">${esc(p.n)}</div><b>${brl(p.p)}</b></div><div class="qty"><button type="button" data-d="${k}" aria-label="Menos">−</button><span>${cart[k]}</span><button type="button" data-i="${k}" aria-label="Mais">+</button></div></div>`}).join(""):`<div class="empty">Seu carrinho está vazio.</div>`;
+ $("sum").innerHTML=ids.length?`<div class="tot"><span>Subtotal</span><b>${brl(sub)}</b></div><div class="tot" style="color:var(--pix)"><span>No Pix (5% off)</span><b>${brl(pix(sub))}</b></div><div class="tot inst"><span>No cartão</span><span>10x de ${brl(sub/10)}</span></div><button class="btn pix" type="button" data-pay="pix">Pagar com Pix</button><button class="btn" type="button" data-pay="card">Pagar com cartão</button><button class="btn ghost" type="button" data-pay="wa">Finalizar pelo WhatsApp</button>`:"";
+ save();
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();toast("Produto adicionado ao carrinho")}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+function openP(id){
+ const p=P.find(x=>x.id==id);
+ $("modal").innerHTML=`<div class="dh"><span class="inst">${esc(p.cat)}</span><button class="x" type="button" data-close aria-label="Fechar">×</button></div><div class="mg"><div class="img">${svg(p.ic,p.c)}</div><div><h3>${esc(p.n)}</h3>${p.o?`<span class="old">${brl(p.o)}</span><br>`:""}<span class="price" style="font-size:30px">${brl(p.p)}</span><br><span class="pixl">${brl(pix(p.p))} no Pix</span> <span class="inst">ou 10x de ${brl(p.p/10)} sem juros</span><ul class="specs">${p.sp.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><button class="btn" type="button" data-add="${p.id}" style="width:100%">Adicionar ao carrinho</button><form class="cep" id="cepF"><input id="cep" inputmode="numeric" maxlength="9" placeholder="Calcular frete: CEP" aria-label="CEP"><button class="btn ghost" type="submit">OK</button></form><div class="fr" id="fr"></div></div></div>`;
+ $("modal").classList.add("on");$("shade").classList.add("on");
+ $("cepF").addEventListener("submit",e=>{e.preventDefault();const d=$("cep").value.replace(/\D/g,"");
+  if(d.length!==8){$("fr").textContent="Digite um CEP com 8 números.";return}
+  const r=+d[0],pac=14.9+r*2.3,sed=pac*1.8;
+  $("fr").innerHTML=`<div><span>Retirar na loja</span><b>Grátis</b></div><div><span>Econômico · ${5+r%4} a ${8+r%4} dias úteis</span><b>${p.p>=299?"Grátis":brl(pac)}</b></div><div><span>Expresso · ${2+r%2} a ${3+r%2} dias úteis</span><b>${brl(sed)}</b></div><div class="inst">Simulação. Na loja real o frete vem dos Correios ou da transportadora.</div>`});
+}
+function closeAll(){$("modal").classList.remove("on");$("drawer").classList.remove("on");$("shade").classList.remove("on")}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]");if(a){e.stopPropagation();add(a.dataset.add);return}
+ const pr=e.target.closest(".p");if(pr){openP(pr.dataset.id);return}
+ const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;renderCats();renderGrid();return}
+ const i=e.target.closest("[data-i]");if(i){cart[i.dataset.i]++;renderCart();return}
+ const d=e.target.closest("[data-d]");if(d){cart[d.dataset.d]--;if(cart[d.dataset.d]<=0)delete cart[d.dataset.d];renderCart();return}
+ const pay=e.target.closest("[data-pay]");if(pay){toast(pay.dataset.pay==="wa"?"Na loja real, o pedido chega pronto no seu WhatsApp.":"Na loja real, aqui abre o pagamento seguro do Mercado Pago.");return}
+ if(e.target.closest("[data-close]"))closeAll();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.classList?.contains("p"))openP(e.target.dataset.id)});
+$("shade").addEventListener("click",closeAll);
+$("openCart").addEventListener("click",()=>{$("drawer").classList.add("on");$("shade").classList.add("on")});
+$("closeCart").addEventListener("click",closeAll);
+$("wa").addEventListener("click",()=>toast("Na loja real, este botão abre o WhatsApp da sua loja."));
+$("heroBtn").addEventListener("click",()=>{cat="Celulares";renderCats();renderGrid();$("gt").scrollIntoView({behavior:"smooth"})});
+$("q").addEventListener("input",e=>{q=e.target.value.trim();renderGrid()});
+const ped=[["#1048","Pix","pago",1299],["#1047","Cartão 10x","pago",3299],["#1046","Pix","aguardando",349],["#1045","Cartão 3x","pago",229]];
+$("orders").innerHTML=ped.map(o=>`<tr><td>${o[0]}</td><td>${o[1]} <span class="tagst${o[2]==="pago"?"":" w"}">${o[2]}</span></td><td class="n">${brl(o[3])}</td></tr>`).join("");
+if(qs.get("editar")==="1"){
+ $("cfg").classList.add("on");$("cNome").value=cfg.nome;$("cEst").value=cfg.estilo;
+ $("sw").innerHTML=Object.entries(CORES).map(([k,v])=>`<button type="button" data-cor="${k}" style="background:${v}" aria-label="${k}"></button>`).join("");
+ $("sw").addEventListener("click",e=>{const b=e.target.closest("[data-cor]");if(b){cfg.cor=b.dataset.cor;applyCfg()}});
+ $("cNome").addEventListener("input",e=>{cfg.nome=e.target.value||"Sua Loja";applyCfg()});
+ $("cEst").addEventListener("change",e=>{cfg.estilo=e.target.value;applyCfg()});
+ $("cCopy").addEventListener("click",async()=>{const u=new URL(location.href.split("?")[0]);u.searchParams.set("nome",cfg.nome);u.searchParams.set("cor",cfg.cor);if(cfg.estilo==="escuro")u.searchParams.set("estilo","escuro");
+  try{await navigator.clipboard.writeText(u.toString());toast("Link copiado. Cole na mensagem do cliente.")}catch(_){prompt("Copie o link:",u.toString())}});
+}
+applyCfg();renderCats();renderGrid();renderCart();
+}
+</script>
+</body>
+</html>
